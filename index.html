@@ -506,10 +506,18 @@ function huella(d,W,pol){
 const pareceH=(a,b)=>{let s=0,sa=0,sb=0;for(let i=0;i<15;i++){s+=Math.sqrt(a[i]*b[i]);sa+=a[i];sb+=b[i]}return s/Math.sqrt(sa*sb||1)};
 const parecido=(a,b)=>a.p&&b.p?.62*pareceH(a.t,b.t)+.38*pareceH(a.p,b.p):pareceH(a.t,b.t);
 const mejorVista=(h,fp)=>Math.max(...fp.map(v=>parecido(h,v)));
+/* ¿Es una persona de verdad? La IA a veces "ve" un cuerpo en una pila de ropa: ahí la cabeza queda pegada a los hombros,
+   el cuerpo sale acostado o las piernas no tienen el largo que corresponde. Suma puntos por cada proporción humana; hacen falta 5 de 7 */
+function esHumano(l){
+  const m=(a,b)=>[(l[a].x+l[b].x)/2,(l[a].y+l[b].y)/2],h=m(11,12),c=m(23,24),r=m(25,26),T=Math.hypot(h[0]-c[0],h[1]-c[1]);if(!T)return false;
+  const ex=(h[0]-c[0])/T,ey=(h[1]-c[1])/T,inc=Math.atan2(Math.abs(ex),-ey)*57.3;let x=0,y=0,v=0,x0=9,x1=-9,y0=9,y1=-9;for(let i=0;i<11;i++){const p=l[i];x+=p.x/11;y+=p.y/11;v+=p.visibility/11;x0=Math.min(x0,p.x);x1=Math.max(x1,p.x);y0=Math.min(y0,p.y);y1=Math.max(y1,p.y)}
+  const alto=((x-h[0])*ex+(y-h[1])*ey)/T,tam=Math.max(x1-x0,y1-y0)/T,mus=Math.hypot(r[0]-c[0],r[1]-c[1])/T,rod=Math.max(l[25].visibility,l[26].visibility);
+  if(inc>50||alto<.2||alto>.75)return false;                                   // acostado, o sin cuello
+  return(alto>=.28?2:0)+(inc<25?1:0)+(tam>.15&&tam<.33?1:0)+(rod>.7||r[1]>.97?1:0)+(mus>.55&&mus<1.4?1:0)+(v>.96?1:0)>=5}
 function miraIA(cual){
   const m=Math.min(vid.videoWidth,vid.videoHeight),lado=Math.round((cual?m:m*.55)/(zoom>1?1.4:1)),W=384,r=recorta(lado,W);
   const res=pose.detect(lz),d=lx.getImageData(0,0,W,W).data;
-  return res.landmarks.map(l=>{
+  return res.landmarks.filter(esHumano).map(l=>{
     const p=i=>[l[i].x*W,l[i].y*W],mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t],dd=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
     const h1=p(11),h2=p(12),c1=p(23),c2=p(24),r1=p(25),r2=p(26),torso=dd(mix(h1,h2,.5),mix(c1,c2,.5)),anc=Math.max(dd(h1,h2),dd(c1,c2),torso*.25);
     if(torso<14)return null;
@@ -908,7 +916,7 @@ $('bmira').onclick=()=>{$('ajmira').hidden=!$('ajmira').hidden};$('cmira').oncli
 setTimeout(prepara3D,900);
 $('nom').value=cfg.nom||'';$('icod').value=(new URLSearchParams(location.search).get('sala')||'').slice(0,5).toUpperCase();
 pintaCfg();pintaMon();
-if(window.__PRUEBA)window.__t={get amb(){return amb},get hilo(){return !!hilo},TIRO,GOLPE,suena,nuevoAc(){ac=null;audio()},V3,metrosA,volGPS,miPos,ESC,ambiente,audio,get gps(){return gps},get sala(){return sala},get vistos(){return vistos},miraQR,miraIA,parecido,preparaIA,abreCamara,apuntado};
+if(window.__PRUEBA)window.__t={esHumano,get pose(){return pose},get amb(){return amb},get hilo(){return !!hilo},TIRO,GOLPE,suena,nuevoAc(){ac=null;audio()},V3,metrosA,volGPS,miPos,ESC,ambiente,audio,get gps(){return gps},get sala(){return sala},get vistos(){return vistos},miraQR,miraIA,parecido,preparaIA,abreCamara,apuntado};
 }
 
 </script>
