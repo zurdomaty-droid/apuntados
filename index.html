@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#05060f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icono.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="En la Mira">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>En la Mira</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305060f'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%2318dcff' stroke-width='3'/%3E%3Cpath d='M16 3v8M16 21v8M3 16h8M21 16h8' stroke='%23ff2bc4' stroke-width='3'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@600;800&family=Saira:wght@500;700&display=swap" rel="stylesheet">
@@ -163,6 +169,7 @@ body::before{display:none}body{background:#fff}body>*:not(#qrs){display:none!imp
   <div class="caja"><label>Fluidez</label><div class="op" data-cfg="flu"><button data-v="auto">Normal<small>Lee los QR desde más lejos.</small></button><button data-v="max">Máxima<small>Cámara más liviana. Lee los QR desde más cerca.</small></button></div></div>
   <div class="caja"><label>Fotos de jugadores</label><p style="margin:0 0 6px;font-size:15px">La última de cada uno, de frente y de espaldas. Están solo en este celular: no se envían a nadie.</p><div id="lfot"></div><button class="b c s" id="bborrat" style="width:100%;margin-top:8px" hidden>Borrar todas</button></div>
   <div class="caja"><label>Sangre al recibir tiros</label><div class="op" data-cfg="sangre"><button data-v="1">Sí<small>La pantalla se va manchando.</small></button><button data-v="0">No<small>Mejor si juegan chicos.</small></button></div></div>
+  <div class="caja"><label>Pantalla completa</label><div class="op" id="opcomp" data-cfg="comp"><button data-v="1">Siempre<small>Sin la barra del navegador.</small></button><button data-v="0">No<small>Deja la barra a la vista.</small></button></div><p id="tcomp" style="margin:10px 0 0;font-size:15px"></p><button class="b a s" id="binst" style="width:100%;margin-top:10px" hidden>Instalar como app</button></div>
   <div class="caja"><label>Vibración</label><button class="b c s" id="bvib" style="width:100%">Probar vibración</button></div>
   <div class="caja"><label>Sonido</label><div class="op" data-cfg="son"><button data-v="1">Encendido</button><button data-v="0">Apagado</button></div><p style="margin:10px 0 0;font-size:15px">Con auriculares vas a oír los disparos de todos, y de qué lado vienen si ves al que tira. Dejá un oído libre para escuchar lo que pasa alrededor.</p></div>
 </main>
@@ -269,7 +276,7 @@ const MODELO='https://storage.googleapis.com/mediapipe-models/pose_landmarker/po
 /* ---------- Guardado local ---------- */
 const lee=(k,d)=>{try{const v=localStorage.getItem('apu_'+k);return v==null?d:JSON.parse(v)}catch{return d}};
 const pon=(k,v)=>{try{localStorage.setItem('apu_'+k,JSON.stringify(v))}catch{}};
-const cfg=Object.assign({modo:'qr',lado:'der',son:'1',esc:'no',gps:'0',mira:100,flu:'auto',arma:'op',sangre:'1',bot:null,bott:100},lee('cfg',{}));
+const cfg=Object.assign({modo:'qr',lado:'der',son:'1',esc:'no',gps:'0',mira:100,flu:'auto',arma:'op',sangre:'1',bot:null,bott:100,comp:'1'},lee('cfg',{}));
 let monedas=lee('mon',0);
 let yo; try{yo=sessionStorage.apu_id||(sessionStorage.apu_id=azar(10))}catch{yo=azar(10)}
 const pintaMon=()=>$$('.vmon').forEach(e=>e.textContent=monedas);
@@ -898,7 +905,7 @@ function recargar(){if(recarga)return;const i=arma;recarga=setTimeout(()=>{recar
   if(hayFoto())setTimeout(()=>{if(recarga&&arma===i&&sala)fotoRecarga(ARMAS[i].rec-(bal[i]?0:100))},bal[i]?0:90);
   else if(V3.listo){setTimeout(()=>{if(recarga&&arma===i&&sala)V3.recarga(ARMAS[i].rec-(bal[i]?0:100),ARMAS[i].bal-bal[i])},bal[i]?0:90)}pintaArmas()}
 $('armas').addEventListener('click',e=>{const b=e.target.closest('.arma');if(b)elige(+b.dataset.a)});$('act').onclick=()=>elige(arma);
-function empiezaRonda(){prepara3D();if(V3.listo){V3.lado(ladoArma());V3.corta();V3.arranca()}audio();ambiente(sala.esc);clearTimeout(recarga);recarga=0;prox=0;bal=ARMAS.map(a=>a.bal);arma=-1;elige(0);limpiaS();$('ajmira').hidden=true;$('manchas').textContent='';$('armas').scrollLeft=0;vistos=[];ataques={};$('msj').textContent='';$('alerta').textContent='';$('mpor').textContent='';ubicaBoton();ir('juego');vid.play().catch(()=>{});bucle();if(!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch(()=>{})}
+function empiezaRonda(){prepara3D();if(V3.listo){V3.lado(ladoArma());V3.corta();V3.arranca()}audio();ambiente(sala.esc);clearTimeout(recarga);recarga=0;prox=0;bal=ARMAS.map(a=>a.bal);arma=-1;elige(0);limpiaS();$('ajmira').hidden=true;$('manchas').textContent='';$('armas').scrollLeft=0;vistos=[];ataques={};$('msj').textContent='';$('alerta').textContent='';$('mpor').textContent='';ubicaBoton();ir('juego');vid.play().catch(()=>{});bucle();completa()}
 function cuentaAtras(){let n=5;$('tcu').classList.add('on');const k=()=>{if(!sala||sala.fase!=='cuenta'||n<1)return;$('cuenta').textContent=n--;S.cuenta();setTimeout(k,1000)};k()}
 function pintaHud(){const j=miJ();if(!j)return;$('mnom').textContent=j.nom;$('mhp').textContent=j.hp;const b=document.querySelector('#vida i');b.style.width=j.hp+'%';b.style.background=j.hp>60?'#38d66b':j.hp>25?'#ffb020':'#f0224b';
   $('viv').textContent=practica?'Práctica':sala.jug.filter(x=>x.hp>0).length+' en pie';$('fuego').disabled=j.hp<=0;$('tmu').classList.toggle('on',sala.fase==='juego'&&j.hp<=0)}
@@ -969,6 +976,18 @@ $('bmira').onclick=()=>{$('ajmira').hidden=!$('ajmira').hidden};$('cmira').oncli
 setTimeout(prepara3D,900);
 $('nom').value=cfg.nom||'';$('icod').value=(new URLSearchParams(location.search).get('sala')||'').slice(0,5).toUpperCase();
 pintaCfg();pintaMon();ubicaBoton();
+/* ---------- Pantalla completa ----------
+   El navegador solo la concede con un toque del jugador: se pide en cada toque mientras no esté puesta.
+   Compartir, imprimir, descargar y escribir quedan afuera porque necesitan ese mismo toque para lo suyo */
+function completa(ya){if((cfg.comp!=='1'&&!ya)||document.fullscreenElement||navigator.standalone)return;try{document.documentElement.requestFullscreen?.({navigationUI:'hide'})?.catch?.(()=>{})}catch{}}
+{const ios=/iPhone|iPod/.test(navigator.userAgent),puede=!!document.documentElement.requestFullscreen;let inst=null;
+  const pinta=()=>{const app=navigator.standalone||!document.fullscreenElement&&matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches;$('binst').hidden=!inst;$('opcomp').hidden=!puede||app;
+    $('tcomp').textContent=app?'Lo abriste como app: ya se ve sin la barra del navegador.':ios||!puede?'En iPhone, Safari no deja ocultar la barra desde el juego. Tocá Compartir, después “Agregar a inicio”, y abrilo desde ese ícono.':'La barra se oculta con el primer toque. Si salís con el gesto de volver, tocá la pantalla y se oculta otra vez.'};
+  addEventListener('click',e=>{if(e.isTrusted&&!e.target.closest?.('input,select,textarea,a,label,#bcomp,#bimp,#binst,[data-cfg=comp]'))completa()});
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst=e;pinta()});addEventListener('appinstalled',()=>{inst=null;pinta()});
+  $('binst').onclick=async()=>{const i=inst;if(!i)return;inst=null;i.prompt();try{await i.userChoice}catch{}pinta()};
+  $$('[data-cfg=comp] button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.v==='1')completa(true);else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}));
+  document.addEventListener('fullscreenchange',pinta);pinta()}
 if(window.__PRUEBA)window.__t={cfg,posB,esHumano,get pose(){return pose},get amb(){return amb},get hilo(){return !!hilo},TIRO,GOLPE,suena,nuevoAc(){ac=null;audio()},V3,metrosA,volGPS,miPos,ESC,ambiente,audio,get gps(){return gps},get sala(){return sala},get vistos(){return vistos},miraQR,miraIA,parecido,preparaIA,abreCamara,apuntado};
 }
 

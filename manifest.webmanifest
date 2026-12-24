@@ -1,0 +1,29 @@
+{
+ "name": "En la Mira",
+ "short_name": "En la Mira",
+ "description": "Juego de disparos para varios jugadores con la cámara del celular",
+ "lang": "es",
+ "start_url": "./",
+ "scope": "./",
+ "display": "fullscreen",
+ "display_override": [
+  "fullscreen",
+  "standalone"
+ ],
+ "background_color": "#05060f",
+ "theme_color": "#05060f",
+ "icons": [
+  {
+   "src": "icono.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icono.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
