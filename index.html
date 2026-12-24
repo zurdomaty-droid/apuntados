@@ -142,6 +142,14 @@ body::before{display:none}body{background:#fff}body>*:not(#qrs){display:none!imp
 #epan{position:absolute;left:12px;top:calc(12px + var(--st));width:min(100% - 132px,330px);background:var(--pan);border:1.5px solid var(--lin);border-radius:8px;padding:12px;display:grid;gap:6px;z-index:2;font-size:15px;line-height:1.3}#epan span{color:#a9c4ff}#epan label{margin:0}#epan input{height:34px}#epan .b{padding:8px 6px;font-size:15px}#epan .fila{gap:8px}.abajo #epan{top:auto;bottom:calc(80px + var(--sb))}.dcha #epan{left:auto;right:118px}.mueve #epan{opacity:.35;pointer-events:none}
 @media (max-width:420px) and (orientation:portrait){#epan .fila{flex-direction:column;align-items:stretch}}
 @media (orientation:landscape) and (max-height:520px){#epan{gap:3px;padding:10px;width:270px}#epan span{display:none}#epan input{height:28px}}
+[hidden]{display:none!important}.op .ancho{grid-column:1/-1}
+#bquien{position:absolute;left:50%;top:21%;transform:translateX(-50%);width:auto;white-space:nowrap;padding:14px 22px;z-index:4}
+#recop{display:none}.reco #recop{position:absolute;left:12px;right:12px;bottom:calc(12px + var(--sb));margin:auto;max-width:480px;display:grid;gap:6px;background:#0a0f26e6;border:1.5px solid var(--lin);border-radius:8px;padding:14px;font-size:15px;line-height:1.35}#recop b{font-size:20px}#rfal{color:#ffd76a}
+.reco #foto,.reco #aba,.reco #fuego,.reco #bmira,.reco #vida{display:none}
+#quien{position:absolute;left:12px;right:12px;bottom:calc(12px + var(--sb));margin:auto;max-width:480px;max-height:calc(100% - 24px - var(--sb) - var(--st));overflow:auto;background:#0a0f26f5;border:1.5px solid var(--cia);border-radius:8px;padding:14px;z-index:6;display:grid;grid-template-columns:auto 1fr;gap:10px 14px;align-items:center}
+#quien h3{font-size:24px;margin:0;overflow-wrap:anywhere;min-width:0}#quien #qtit:nth-child(2){grid-column:2}#qfot{width:66px;height:104px;object-fit:cover;border-radius:6px}#qfot[hidden]+#qtit{grid-column:1/-1!important}#qlis,#quien .fila{grid-column:1/-1}
+#qlis{display:grid;grid-template-columns:1fr 1fr;gap:8px}.qj{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px;background:#1a2350;border:1.5px solid var(--lin);border-radius:8px;color:#fff;text-align:left;font-weight:700;font-size:16px;min-width:0}.qj span{min-width:0;overflow-wrap:anywhere}.qj small{display:block;font-weight:500;font-size:13px;opacity:.85}.qj i{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;color:#fff}
+@media (orientation:landscape) and (max-height:520px){#qlis{grid-template-columns:repeat(3,1fr)}#qfot{width:44px;height:60px}#bquien{top:14%}}
 </style>
 </head>
 <body>
@@ -160,7 +168,8 @@ body::before{display:none}body{background:#fff}body>*:not(#qrs){display:none!imp
   <div class="cab"><button class="vol" data-ir="inicio" aria-label="Volver">‹</button><h2>Configuración</h2></div>
   <div class="caja"><label>Cómo detectar a los rivales</label><div class="op" data-cfg="modo">
     <button data-v="qr">QR detrás del celular<small>Más preciso. Hay que imprimirlos.</small></button>
-    <button data-v="ia">Detección por IA<small>Reconoce la ropa. Sin imprimir.</small></button></div>
+    <button data-v="ia">IA con fotos<small>Fotografían a cada uno en la sala.</small></button>
+    <button data-v="tag" class="ancho">IA y elegir de la lista<small>Sin fotos: apuntás a una persona y elegís quién es entre los conectados.</small></button></div>
     <p style="margin:10px 0 0;font-size:15px">Vale para las salas que crees y para practicar.</p></div>
   <div class="caja"><label>Botón de disparo</label><div class="op" data-cfg="lado"><button data-v="izq">Izquierda</button><button data-v="der">Derecha</button></div><button class="b c s" id="bacom" style="width:100%;margin-top:10px">Acomodarlo en la pantalla</button><label style="margin-top:14px">El arma aparece</label><div class="op" data-cfg="arma"><button data-v="op">Del lado opuesto<small>El dedo no la tapa.</small></button><button data-v="mis">Del mismo lado<small>Junto al botón.</small></button></div></div>
   <div class="caja"><label for="rmira">Tamaño de la mira</label><div id="pmira"><svg viewBox="0 0 84 84" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><g ><path d="M42 6v22M42 56v22M6 42h22M56 42h22"/><circle cx="42" cy="42" r="2.2" fill="currentColor" stroke="none"/></g></svg></div><input type="range" id="rmira" min="30" max="260" step="5"></div>
@@ -183,7 +192,7 @@ body::before{display:none}body{background:#fff}body>*:not(#qrs){display:none!imp
 <main id="sala" class="pant">
   <div class="cab"><button class="vol" id="bsalir" aria-label="Salir de la sala">‹</button><h2>Sala</h2><button class="b s c" id="bcomp" style="flex:none">Invitar</button></div>
   <div class="caja"><div id="cod" class="d"></div></div>
-  <div class="op" id="smodo"><button data-v="qr">QR detrás del celular</button><button data-v="ia">Detección por IA</button></div>
+  <div class="op" id="smodo"><button data-v="qr">QR detrás del celular</button><button data-v="ia">IA con fotos</button><button data-v="tag" class="ancho">IA y elegir de la lista</button></div>
   <div class="caja" id="ljug"></div>
   <div class="caja"><label for="sesc">Escenario</label><select id="sesc" class="sel"></select><label class="chk"><input type="checkbox" id="sgps"><span>Oír según la distancia (GPS)<small>Los disparos lejanos suenan bajito o no se oyen. Funciona mejor al aire libre.</small></span></label></div>
   <div class="avi" id="sest" role="status"></div>
@@ -202,6 +211,9 @@ body::before{display:none}body{background:#fff}body>*:not(#qrs){display:none!imp
     <div id="ajmira" hidden><label for="rmira2">Tamaño de la mira</label><input type="range" id="rmira2" min="30" max="260" step="5"><button class="b s" id="cmira">Listo</button></div>
     <div class="hud" id="aba"><button id="act" aria-label="Arma elegida. Tocar para recargar"></button><div id="armas"></div></div>
     <button id="fuego" aria-label="Disparar"><svg width="58" height="58" viewBox="0 0 58 58" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"><circle cx="29" cy="29" r="15"/><path d="M29 4v13M29 41v13M4 29h13M41 29h13"/></svg></button>
+    <button id="bquien" class="b a s" hidden>¿Quién es? Elegir</button>
+    <div id="recop"><b>Reconocimiento</b><span>Apuntá a cada persona, de cuerpo entero, y elegí quién es. Todavía no hay disparos.</span><span id="rfal" role="status"></span><span id="resp">El anfitrión empieza la ronda.</span><div class="fila"><button class="b s c" id="brsal">Volver a la sala</button><button class="b s a" id="bron">Empezar la ronda</button></div></div>
+    <div id="quien" role="dialog" aria-labelledby="qtit" hidden><img id="qfot" alt="Persona detectada" hidden><h3 id="qtit"></h3><div id="qlis"></div><div class="fila"><button class="b s c" id="qnad">No juega</button><button class="b s c" id="qcan">Cancelar</button></div></div>
     <div class="tapa" id="tcu"><div id="cuenta" class="d"></div><div>Alejate de los demás</div></div>
     <div class="tapa" id="tmu" style="background:#0a0f2699"><h2>Eliminado</h2><div id="mpor"></div><div>Esperá a que termine la ronda.</div><button class="b s c" id="bsal2">Salir</button></div>
     <div class="tapa" id="fin"><h2 id="fgan"></h2><div id="fmon"></div><div class="caja"><table><thead><tr><th>Jugador</th><th>Bajas</th><th>Victorias</th></tr></thead><tbody id="ftab"></tbody></table></div><button class="b a" id="brev">Volver a la sala</button></div>
@@ -264,7 +276,7 @@ const ARMAS=[
   {nom:'Paintball',oye:35,dano:16,cad:170,bal:25,rec:1100,tol:1.2,zoom:1,cerca:99,vuelo:90,mancha:1,auto:1},
   {nom:'Precisión',oye:150,dano:100,cad:1800,bal:3,rec:1500,tol:.65,zoom:2.2,cerca:99,vuelo:0},
   {nom:'Lanzaagua',oye:20,dano:13,cad:150,bal:35,rec:1200,tol:1.5,zoom:1,cerca:3,vuelo:60,auto:1},
-  {nom:'Fusil',oye:120,dano:17,cad:140,bal:30,rec:1150,tol:.9,zoom:1,cerca:99,vuelo:0,auto:1}];
+  {nom:'Fusil',oye:120,dano:17,cad:75,bal:30,rec:1150,tol:.9,zoom:1,cerca:99,vuelo:0,auto:1}];
 const ORDEN=[0,8,1,6,2,4,3,5,7];                             // orden en el selector
 const PREMIO=100, MAXJ=8, LADO_QR=.065;                      // monedas por victoria, jugadores, lado del QR en metros
 const PARECIDO=.72, MARGEN=.06, CONFUNDE=.84;                // IA: mínimo para reconocer, ventaja sobre el segundo, aviso de ropa parecida
@@ -362,7 +374,7 @@ function estampido({ch=.8,cf=2500,cd=.022,cu=1,f0=2200,f1=120,d=.2,gr=1,g0=150,g
   const rui=capa(1.5,.62),gra=capa(.9,.5);v.gain.value=vol;e.gain.value=ec*.55*(out===mez?1:out.gain.value);v.connect(out);v.connect(e).connect(eco);
   try{sal=rui;ruido(cf*3.2*va,cf*va,cd,ch,0,'highpass',.5);ruido(f0*1.6*va,f1*2.2,d,cu*1.5,0,'lowpass',.7);ruido(950*va,260,d*1.1,cu*1.5,.002,'bandpass',.8);ruido(380*va,95,d*1.6,cu*1.3,.004,'lowpass',1);
     sal=gra;tono(g0*va,g1,gd,'sine',gr);tono(g0*2.1*va,g1*1.7,gd*.5,'triangle',gr*.6)}finally{sal=out}
-  setTimeout(()=>{v.disconnect();e.disconnect()},2400)}
+  setTimeout(()=>{v.disconnect();e.disconnect()},Math.max(d*1.6,gd)*1000+200)}
 const baja=(g,c,v,d)=>{g.gain.setValueAtTime(v,c);g.gain.exponentialRampToValueAtTime(.001,c+d)};
 function tono(f0,f1,d,tipo='square',v=.15,t=0){if(!ac||cfg.son!=='1')return;const o=ac.createOscillator(),g=ac.createGain(),c=ac.currentTime+t;o.type=tipo;o.frequency.setValueAtTime(f0,c);o.frequency.exponentialRampToValueAtTime(f1,c+d);baja(g,c,v,d);o.connect(g).connect(sal);o.start(c);o.stop(c+d)}
 function ruido(f0,f1,d,v=.4,t=0,tipo='lowpass',q=1){if(!ac||cfg.son!=='1')return;const o=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain(),c=ac.currentTime+t;o.buffer=ruidoB;o.loop=true;f.type=tipo;f.Q.value=q;f.frequency.setValueAtTime(f0,c);f.frequency.exponentialRampToValueAtTime(f1,c+d);baja(g,c,v,d);o.connect(f).connect(g).connect(sal);o.start(c,Math.random()*.5);o.stop(c+d)}
@@ -567,8 +579,10 @@ function asigna(l){
   const t=ahora(),out=[];
   if(sala.modo==='qr'){for(const v of l){const j=vivosRivales().find(j=>j.qr===v.qr);if(j)out.push({...v,j:j.id,t})}return out}
   if(practica)return l.map((v,i)=>({...v,j:'p'+i%8,t}));
+  if(etiq()){if(t-ultD<4000)ritmo=ritmo*.7+(t-ultD)*.3;ultD=t;hist=hist.filter(v=>t-v.t<Math.max(1500,ritmo*4)).concat(l.map(v=>Object.assign(v,{t})))}
   const pares=[];
-  l.forEach((v,i)=>{const s=vivosRivales().filter(j=>j.fp).map(j=>[mejorVista(v.h,j.fp),j.id]).sort((a,b)=>b[0]-a[0]);
+  l.forEach((v,i)=>{const aj=etiq()&&ajenos.length?mejorVista(v.h,ajenos):0,s=vivosRivales().filter(j=>j.fp).map(j=>[mejorVista(v.h,j.fp),j.id]).sort((a,b)=>b[0]-a[0]);
+    if(aj>=PARECIDO&&aj>(s[0]?s[0][0]:0)){out.push({...v,j:null,aj:true,t});return}
     if(s[0]&&s[0][0]>=PARECIDO&&(!s[1]||s[0][0]-s[1][0]>=MARGEN))pares.push([s[0][0],i,s[0][1]]);else out.push({...v,j:null,t})});
   const us=new Set;pares.sort((a,b)=>b[0]-a[0]).forEach(([,i,id])=>{out.push({...l[i],j:us.has(id)?null:id,t});us.add(id)});
   return out}
@@ -592,23 +606,23 @@ function dibuja(){
   const s=Math.max(W/vid.videoWidth,H/vid.videoHeight)*zoom,ox=W/2-vid.videoWidth/2*s,oy=H/2-vid.videoHeight/2*s,ap=apuntado();
   for(const v of vistos){const j=v.j&&sala.jug.find(j=>j.id===v.j),atac=j&&ahora()-(ataques[j.id]||-1e9)<5000;
     let [x,y,w,h]=v.caja;const g=sala.modo==='qr'?v.tam*.35:0;x=(x-g)*s+ox;y=(y-g)*s+oy;w=(w+2*g)*s;h=(h+2*g)*s;
-    cc.lineWidth=atac?7:4;cc.strokeStyle=atac?'#f0224b':v===ap?'#18dcff':'#fff';cc.strokeRect(x,y,w,h);
-    const tx=(j?(atac?'¡Te disparó! ':'')+j.nom:'¿Quién es?')+(practica?'  '+v.dist.toFixed(1)+' m':'');
+    cc.lineWidth=atac?7:4;cc.strokeStyle=atac?'#f0224b':v.aj?'#8b8b93':v===ap?'#18dcff':'#fff';cc.strokeRect(x,y,w,h);
+    const tx=(j?(atac?'¡Te disparó! ':'')+j.nom:v.aj?'No juega':'¿Quién es?')+(practica?'  '+v.dist.toFixed(1)+' m':'');
     cc.font='700 15px Saira,sans-serif';const tw=Math.max(cc.measureText(tx).width+14,60),bx=Math.min(W-tw-4,Math.max(4,x+w/2-tw/2)),by=Math.max(4,y-32);
     cc.fillStyle=atac?'#f0224b':'#0a0f26';cc.fillRect(bx,by,tw,28);cc.fillStyle='#fff';cc.fillText(tx,bx+7,by+17);
     if(j){cc.fillStyle='#38d66b';cc.fillRect(bx,by+23,tw*j.hp/100,5)}}
-  $('mira').classList.toggle('ok',!!(ap&&ap.j));
+  ofrece(ap);$('mira').classList.toggle('ok',!!(ap&&ap.j));
   $('obj').textContent=ap&&ap.j?(sala.jug.find(j=>j.id===ap.j)||{}).nom||'':'';
   if(ap&&ap.j&&!practica&&ahora()-(ultAviso||0)>1500){ultAviso=ahora();alAnf({t:'ap',a:ap.j})}}
 let ultAviso=0, ataques={}, corre=false;
 function bucle(){if(corre)return;corre=true;if(V3.listo)V3.arranca();
-  const paso=async()=>{if(!sala||!['cuenta','juego'].includes(sala.fase)){corre=false;V3.para&&V3.para();return}
+  const paso=async()=>{if(!sala||!['reco','cuenta','juego'].includes(sala.fase)){corre=false;V3.para&&V3.para();return}
     const t0=ahora();
     try{if(recarga&&liviano)dibuja();                 // recargando no se puede tirar: todo el procesador para la animación
       else if(vid.readyState>=2&&!document.hidden){const c=zoom>1?0:turno++%2;
       if(sala.modo==='qr'&&hilo&&!esperaQR&&conImagen){let l;try{l=await buscaImagen(c)}catch(e){conImagen=false;l=[]}if(sala&&sala.modo==='qr'&&vid.videoWidth)integra(l)}
       else if(sala.modo==='qr'&&hilo&&!esperaQR){const q=tomaQR(c),l=await buscaAparte(q);if(sala&&sala.modo==='qr'&&vid.videoWidth)integra(ubicaQR(l,q.r))}
-      else if(!esperaQR)detecta(c);
+      else if(!esperaQR&&(sala.modo==='qr'||pose))detecta(c);
       dibuja()}}catch(e){console.error(e)}
     setTimeout(paso,recarga?(sala&&sala.modo==='ia'?420:160):Math.max(30,(ahora()-t0)*.5))};       // mientras recargás no se puede tirar: se busca menos y la animación va fluida
   paso()}
@@ -640,23 +654,24 @@ function enAnf(o){
     if(!j){if(sala.jug.length>=MAXJ){aTodos({t:'no',a:o.id,por:'La sala está llena (8 jugadores).'});return}
       const libre=[...Array(8).keys()].find(q=>!sala.jug.some(x=>x.qr===q));
       let nom=limpia(o.nom),k=2;const base=nom.slice(0,12);while(sala.jug.some(x=>x.nom===nom))nom=base+' '+k++;
-      sala.jug.push(j={id:o.id,nom,qr:libre,fp:null,hp:sala.fase==='sala'?100:0,baj:0,vic:0,ok:false,on:true});pings[o.id]=ahora()}
+      sala.jug.push(j={id:o.id,nom,qr:libre,fp:null,hp:previa()?100:0,baj:0,vic:0,ok:false,on:true});pings[o.id]=ahora()}
     j.on=true;difunde();break;
   case'p':if(j&&(j.ok!==!!o.ok||!j.on)){j.ok=!!o.ok;j.on=true;difunde()}break;
   case'qr':{if(!j||sala.fase!=='sala')break;const a=sala.jug.find(x=>x.id===(o.id===yo?o.a:o.id)),q=o.q|0;if(!a||q<0||q>7)break;
     const otro=sala.jug.find(x=>x.qr===q);if(otro)otro.qr=a.qr;a.qr=q;difunde();break}   // si ya lo tenía otro, se intercambian
+  case'tag':if(j&&sala.fase!=='fin')anotaQuien(o);break;
   case'sale':quita(o.id);break;
   case'ap':if(j&&j.hp>0&&sala.fase==='juego')aTodos({t:'ap',d:o.id,a:o.a});break;
   case'son':if(j&&j.hp>0&&sala.fase==='juego'&&ARMAS[o.w])aTodos({t:'son',d:o.id,w:o.w|0,a:typeof o.a==='string'?o.a:'',g:Array.isArray(o.g)?[+o.g[0],+o.g[1]]:null});break;
   case'tiro':{const v=sala.jug.find(x=>x.id===o.a),a=ARMAS[o.w];if(!j||!v||!a||v===j||sala.fase!=='juego'||j.hp<=0||v.hp<=0)break;
-    const t=ahora();if(t-(ultTiro[j.id]||-1e9)<a.cad*.5)break;ultTiro[j.id]=t;
+    const t=ahora(),c=j.id+'/'+(o.w|0),q=Math.max(t,ultTiro[c]||0);if(q-t>a.cad*(a.auto?5:.5))break;ultTiro[c]=q+a.cad*.9;     // los tiros de una ráfaga pueden llegar juntos por internet: se aceptan igual
     const d=Math.round(+o.d>a.cerca?a.dano/3:a.dano);v.hp=Math.max(0,v.hp-d);if(!v.hp)j.baj++;
     aTodos({t:'ev',d:j.id,a:v.id,n:d,k:!v.hp,w:o.w|0});revisaFin();difunde();break}}}
-function quita(id){const j=sala.jug.find(x=>x.id===id);if(!j)return;if(sala.fase==='sala')sala.jug=sala.jug.filter(x=>x!==j);else{j.hp=0;j.on=false}revisaFin();difunde()}
+function quita(id){const j=sala.jug.find(x=>x.id===id);if(!j)return;if(previa())sala.jug=sala.jug.filter(x=>x!==j);else{j.hp=0;j.on=false}revisaFin();difunde()}
 function revisaFin(){if(sala.fase!=='juego')return;const v=sala.jug.filter(j=>j.hp>0);if(v.length>1)return;sala.fase='fin';sala.gana=v[0]?v[0].id:null;if(v[0])v[0].vic++}
 function latido(){
   if(anf&&sala){const t=ahora();pings[yo]=t;
-    for(const j of [...sala.jug]){const s=t-(pings[j.id]||t);if(s>25000&&(j.on||sala.fase==='sala'))quita(j.id);else if(s>7000&&j.on&&sala.fase==='sala')j.on=false}
+    for(const j of [...sala.jug]){const s=t-(pings[j.id]||t);if(s>25000&&(j.on||previa()))quita(j.id);else if(s>7000&&j.on&&previa())j.on=false}
     difunde()}
   else if(sala&&!practica){alAnf({t:'p',ok:listo});if(ahora()-ultEstado>7000)alerta('Se cortó la conexión con el anfitrión…',2500),$('sest').textContent='Se cortó la conexión con el anfitrión. Reintentando…';if(ahora()-ultEstado>5000)alAnf({t:'entra',nom:cfg.nom})}}
 function enCliente(o){
@@ -682,10 +697,12 @@ function refresca(){
     $('fin').classList.remove('on');$('tmu').classList.remove('on');$('tcu').classList.remove('on');
     if(f!=='cuenta'&&f!=='juego')ambiente('no');
     if(f==='sala'){if(!registrando)ir('sala');ataques={}}
+    $('juego').classList.toggle('reco',f==='reco');cierraQuien();
+    if(f==='reco'){cierraReg();empiezaReco()}
     if(f==='cuenta'){cierraReg();empiezaRonda();cuentaAtras()}
     if(f==='juego'){ir('juego');bucle()}
     if(f==='fin')termina()}
-  if(sala.fase==='sala')pintaSala();else pintaHud()}
+  if(sala.fase==='sala')pintaSala();else pintaHud();if(sala.fase==='reco')pintaReco()}
 
 /* ---------- Pantalla de sala ---------- */
 const muestra=fp=>{const v=fp[0],c=(h)=>{const i=h.indexOf(Math.max(...h));return i<12?`hsl(${i*30} 80% 48%)`:['#16161c','#8b8b93','#f6f6f6'][i-12]};return`<span class="mus"><i style="background:${c(v.t)}"></i>${v.p?`<i style="background:${c(v.p)}"></i>`:''}</span>`};
@@ -693,28 +710,30 @@ let htmlSala='';
 function pintaSala(){
   $('cod').textContent=sala.cod;
   $('sesc').value=sala.esc;$('sgps').checked=!!sala.gps;$('sesc').disabled=$('sgps').disabled=!anf;
-  $$('#smodo button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.v===sala.modo);b.disabled=!anf});
+  $$('#smodo button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.v===modoSala());b.disabled=!anf});
   const h=sala.jug.map(j=>{const mio=j.id===yo,ed=anf||mio;let der='',sub=(mio?'Vos. ':j.id===sala.anfId?'Anfitrión. ':'')+(!j.on?'Sin conexión':j.ok?'Listo':sala.modo==='ia'?'Cargando IA…':'Preparando cámara…');
     if(sala.modo==='qr')der=ed?`<select data-j="${esc(j.id)}" aria-label="QR de ${esc(j.nom)}">${[...Array(8).keys()].map(q=>{const u=sala.jug.find(x=>x.qr===q&&x!==j);return`<option value="${q}"${q===j.qr?' selected':''}>QR ${q+1}${u?' ('+esc(u.nom)+')':''}</option>`}).join('')}</select>`:`<b>QR ${j.qr+1}</b>`;
-    else der=(j.fp?muestra(j.fp)+' ':'')+(anf?`<button class="b s${j.fp?' c':''}" data-reg="${esc(j.id)}">${j.fp?'Repetir':'Fotografiar'}</button>`:j.fp?'':'<small>Falta foto</small>');
+    else der=(j.fp?muestra(j.fp)+' ':'')+(sala.tag?(j.fp?(anf?`<button class="b s c" data-olv="${esc(j.id)}">Olvidar</button>`:''):'<small>Se elige al jugar</small>'):anf?`<button class="b s${j.fp?' c':''}" data-reg="${esc(j.id)}">${j.fp?'Repetir':'Fotografiar'}</button>`:j.fp?'':'<small>Falta foto</small>');
     return`<div class="jug"><span class="n" style="background:${COL[j.qr]}">${sala.modo==='qr'?j.qr+1:esc(j.nom[0])}</span><div><b>${esc(j.nom)}</b><small>${sub}</small></div><div>${der}</div>${sala.modo==='ia'&&anf&&FOT.has(claveF(j.nom))?`<div class="guar">${parF(FOT.get(claveF(j.nom)),'ch')}<small>Foto de ${cuandoF(FOT.get(claveF(j.nom)).t)}</small>${j.fp?'':`<button class="b s c" data-usa="${esc(j.id)}">Usar esta</button>`}</div>`:''}</div>`}).join('');
   if(h!==htmlSala&&document.activeElement?.tagName!=='SELECT'){htmlSala=h;$('ljug').innerHTML=h}
   const n=sala.jug.length;let e='';
   const conf=[];if(sala.modo==='ia')for(let i=0;i<n;i++)for(let k=i+1;k<n;k++){const a=sala.jug[i],b=sala.jug[k];if(a.fp&&b.fp&&Math.max(...a.fp.map(v=>mejorVista(v,b.fp)))>CONFUNDE)conf.push(a.nom+' y '+b.nom)}
   if(!listo)e=sala.modo==='ia'&&pctIA<100?'Descargando la IA en tu celular: '+pctIA+' %. Solo tarda la primera vez.':'Preparando tu cámara…';
   else if(n<2)e='Pasales el código a los demás. Hacen falta 2 jugadores como mínimo.';
-  else if(sala.modo==='ia'&&sala.jug.some(j=>!j.fp))e=anf?'Fotografiá a cada jugador de cuerpo entero. Para tu foto, pasale el celular a otro.':'El anfitrión tiene que fotografiar a cada jugador.';
+  else if(sala.modo==='ia'&&!sala.tag&&sala.jug.some(j=>!j.fp))e=anf?'Fotografiá a cada jugador de cuerpo entero. Para tu foto, pasale el celular a otro.':'El anfitrión tiene que fotografiar a cada jugador.';
   else if(sala.jug.some(j=>!j.ok))e='Esperando a que todos estén listos.';
   const puede=!e;
   if(!e&&!anf)e='Todo listo. Esperando que el anfitrión empiece.';
+  if(!e&&etiq()&&sala.jug.some(j=>!j.fp))e='Al empezar, apunten a cada persona y elijan quién es de la lista.';
   if(conf.length)e=(e?e+' ':'')+'Ropa muy parecida: '+conf.join(', ')+'. Cambien una prenda o usen los QR.';
   $('sest').textContent=e;$('bstart').style.display=anf?'':'none';$('bstart').disabled=!puede}
 $('ljug').addEventListener('change',e=>{const s=e.target.closest('select');if(s){const a=s.dataset.j,q=+s.value;s.blur();htmlSala='';alAnf({t:'qr',a,q})}});
-$('ljug').addEventListener('click',e=>{const b=e.target.closest('[data-reg]');if(b)abreReg(b.dataset.reg);const u=e.target.closest('[data-usa]');if(u&&anf){const j=sala.jug.find(j=>j.id===u.dataset.usa),f=j&&FOT.get(claveF(j.nom));if(f){j.fp=f.fp;difunde();toast('Listo. Si cambió de ropa, tocá Repetir.')}}});
-$('smodo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!anf||sala.modo===b.dataset.v)return;sala.modo=b.dataset.v;sala.jug.forEach(j=>j.ok=false);alista();difunde()});
+$('ljug').addEventListener('click',e=>{const b=e.target.closest('[data-reg]');if(b)abreReg(b.dataset.reg);const q=e.target.closest('[data-olv]');if(q&&anf){const j=sala.jug.find(j=>j.id===q.dataset.olv);if(j){j.fp=null;difunde()}}const u=e.target.closest('[data-usa]');if(u&&anf){const j=sala.jug.find(j=>j.id===u.dataset.usa),f=j&&FOT.get(claveF(j.nom));if(f){j.fp=f.fp;difunde();toast('Listo. Si cambió de ropa, tocá Repetir.')}}});
+$('smodo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!anf||modoSala()===b.dataset.v)return;const m=sala.modo;Object.assign(sala,modoDe(b.dataset.v));if(m!==sala.modo){sala.jug.forEach(j=>j.ok=false);alista()}difunde()});
 $('sesc').onchange=e=>{if(!anf)return;sala.esc=e.target.value;muestraAmb(sala.esc);difunde()};
 $('sgps').onchange=e=>{if(!anf)return;sala.gps=e.target.checked;difunde()};
-$('bstart').onclick=()=>{sala.jug.forEach(j=>{j.hp=100;j.baj=0});ultTiro={};sala.gana=null;sala.ronda=azar(6);sala.fase='cuenta';difunde();const r=sala.ronda;setTimeout(()=>{if(sala&&sala.ronda===r&&sala.fase==='cuenta'){sala.fase='juego';difunde();revisaFin();if(sala.fase==='fin')difunde()}},5000)};
+$('bstart').onclick=()=>{if(etiq()&&sala.jug.some(j=>!j.fp)){sala.jug.forEach(j=>{j.hp=100;j.baj=0});sala.fase='reco';difunde()}else arrancaRonda()};
+function arrancaRonda(){sala.jug.forEach(j=>{j.hp=100;j.baj=0});ultTiro={};sala.gana=null;sala.ronda=azar(6);sala.fase='cuenta';difunde();const r=sala.ronda;setTimeout(()=>{if(sala&&sala.ronda===r&&sala.fase==='cuenta'){sala.fase='juego';difunde();revisaFin();if(sala.fase==='fin')difunde()}},5000)}
 $('bcomp').onclick=async()=>{const u=location.href.split(/[?#]/)[0]+'?sala='+sala.cod;try{if(navigator.share)await navigator.share({title:'En la Mira',text:'Entrá a mi sala de En la Mira: '+sala.cod,url:u});else{await navigator.clipboard.writeText(u);toast('Enlace copiado')}}catch(e){if(e.name!=='AbortError')toast('Pasales el código '+sala.cod)}};
 
 let nAl=0, modoListo='';
@@ -729,15 +748,15 @@ const nombreOk=()=>{cfg.nom=$('nom').value.trim();if(!cfg.nom){toast('Poné tu n
 const ocupado=b=>{['bcrear','bentrar','bprac'].forEach(i=>$(i).disabled=b)};
 $('bcrear').onclick=async()=>{if(!nombreOk())return;audio();ocupado(true);const cod=azar(5);
   try{await conecta(TEMA(cod)+'h',enAnf)}catch{ocupado(false);cortaRed();toast('No pude conectar. Revisá internet.');return}
-  ocupado(false);anf=true;practica=false;faseVista='';htmlSala='';sala={cod,modo:cfg.modo,esc:cfg.esc,gps:cfg.gps==='1',fase:'sala',anfId:yo,jug:[],gana:null,ronda:'',n:0};
+  ocupado(false);anf=true;practica=false;faseVista='';htmlSala='';ajenos=[];sala={cod,...modoDe(cfg.modo),esc:cfg.esc,gps:cfg.gps==='1',fase:'sala',anfId:yo,jug:[],gana:null,ronda:'',n:0};
   enAnf({t:'entra',id:yo,nom:cfg.nom});reloj=setInterval(latido,1500);despierta();alista()};
 $('bentrar').onclick=async()=>{const cod=$('icod').value.trim().toUpperCase();if(!nombreOk())return;if(!/^[A-Z]{5}$/.test(cod)){toast('El código tiene 5 letras.');return}audio();ocupado(true);
-  let entro=false;const vacia={cod,modo:'',fase:'',anfId:'',jug:[],n:-1};anf=false;practica=false;faseVista='';htmlSala='';sala=vacia;modoListo='';
+  let entro=false;const vacia={cod,modo:'',fase:'',anfId:'',jug:[],n:-1};anf=false;practica=false;ajenos=[];faseVista='';htmlSala='';sala=vacia;modoListo='';
   try{await conecta(TEMA(cod)+'c',o=>{enCliente(o);if(sala&&miJ()&&!entro){entro=true;ocupado(false);despierta()}})}catch{ocupado(false);cortaRed();sala=null;toast('No pude conectar. Revisá internet.');return}
   ultEstado=ahora();for(let i=0;i<5&&!entro&&sala;i++){alAnf({t:'entra',nom:cfg.nom});await new Promise(r=>setTimeout(r,1300))}
   if(!entro){const h=!!sala;cortaRed();sala=null;ocupado(false);if(h)toast('No encontré la sala '+cod+'.');return}
   clearInterval(reloj);reloj=setInterval(latido,1500)};
-function salir(){ambiente('no');siguegps(false);if(sala&&!practica){if(anf)aTodos({t:'cierra'});else alAnf({t:'sale'})}
+function salir(){cierraQuien();$('juego').classList.remove('reco');ambiente('no');siguegps(false);if(sala&&!practica){if(anf)aTodos({t:'cierra'});else alAnf({t:'sale'})}
   clearInterval(reloj);const c=conex;conex=[];setTimeout(()=>c.forEach(x=>x.end(true)),400);sala=null;anf=false;practica=false;nAl++;registrando=null;$('reg').style.display='none';$('play').style.display='';$('tcar').classList.remove('on');cierraCamara();try{bloqueo&&bloqueo.release()}catch{}ocupado(false);ir('inicio')}
 {const ant=enCliente;enCliente=o=>{if(o.t==='cierra'){if(!anf){sala&&(practica=true);salir();toast('El anfitrión cerró la sala.')}return}ant(o)}}
 let confirma=0;const pideSalir=()=>{if(practica||!sala||sala.fase==='fin'||ahora()-confirma<3000){confirma=0;salir()}else{confirma=ahora();toast(anf?'Si salís se cierra la sala. Tocá otra vez para salir.':'Tocá otra vez para salir.')}};
@@ -784,6 +803,48 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')cierraF()});
 $('vcier').onclick=cierraF;
 $('vborra').onclick=e=>{if(e.target.textContent==='Borrar'){e.target.textContent='¿Seguro?';return}borraF(verK);cierraF()};
 $('bborrat').onclick=e=>{if(e.target.textContent!=='¿Borrar todas?'){e.target.textContent='¿Borrar todas?';setTimeout(()=>e.target.textContent='Borrar todas',3000);return}e.target.textContent='Borrar todas';borraF()};
+
+/* ---------- ¿Quién es? Elegir de la lista a la persona detectada ----------
+   sala.tag: nadie posa para una foto. El que ve a alguien sin identificar lo toca, elige el nombre y la huella de su ropa va al anfitrión,
+   que la reparte: con que lo elija uno, lo reconocen todos. "No juega" queda solo en este celular */
+let hist=[], ajenos=[], eligiendo=null, sinNom={n:0,t:0,v:null}, urlQ='', ritmo=300, ultD=0;      // ritmo: cada cuántos ms este celular termina de mirar
+const etiq=()=>!!(sala&&sala.tag&&sala.modo==='ia'&&!practica);
+const previa=()=>sala.fase==='sala'||sala.fase==='reco';
+const modoDe=v=>({modo:v==='qr'?'qr':'ia',tag:v==='tag'}), modoSala=()=>sala.modo==='ia'&&sala.tag?'tag':sala.modo;
+const okH=h=>Array.isArray(h)&&h.length===15&&h.every(x=>Number.isFinite(x)&&x>=0&&x<=200);
+/* lo que recibe el anfitrión. no: con qué nombre salía antes, si se está corrigiendo */
+function anotaQuien(o){const h=o.h,a=sala.jug.find(x=>x.id===o.a);if(!sala.tag||!h||!okH(h.t)||(h.p&&!okH(h.p))||!a||a.id===o.id)return;const v={t:h.t,p:h.p||null};
+  const m=o.no&&o.no!==o.a&&sala.jug.find(x=>x.id===o.no);if(m&&m.fp){m.fp=m.fp.filter(f=>parecido(v,f)<PARECIDO);if(!m.fp.length)m.fp=null}
+  a.fp=[...(a.fp||[]),v].slice(-4);difunde()}
+/* desde dibuja(): si hay alguien sin nombre un rato en la mira, ofrece elegir */
+function ofrece(ap){const t=ahora(),b=$('bquien');if(!etiq()||eligiendo||!['reco','juego'].includes(sala.fase)||!(miJ()?.hp>0)){b.hidden=true;return}
+  if(ap&&!ap.j&&!ap.aj){if(sinNom.v!==ap){sinNom.n=t-sinNom.t<Math.max(900,ritmo*2.5)?sinNom.n+1:1;sinNom.v=ap}sinNom.t=t}
+  b.hidden=!(sinNom.n>=2&&t-sinNom.t<Math.max(900,ritmo*2.2))}      // dos vistazos seguidos, para que no titile
+function abreQuien(v){const l=sala.jug.filter(j=>j.id!==yo&&j.on&&j.hp>0);if(!v||!l.length)return;suelta();
+  // junta las últimas vistas de esa misma persona: un promedio es más estable que un solo cuadro
+  let c=v;const m=[v.h];for(const q of [...hist].reverse()){if(q===v||q.t>=c.t)continue;if(Math.hypot(q.cx-c.cx,q.cy-c.cy)<c.tam*.6&&parecido(q.h,v.h)>.85){m.push(q.h);c=q}if(m.length>=6)break}
+  const pr=(k,n)=>n.length?n[0][k].map((_,i)=>Math.round(n.reduce((s,h)=>s+h[k][i],0)/n.length)):null;
+  eligiendo={h:{t:pr('t',m),p:pr('p',m.filter(h=>h.p))},no:v.j||null};
+  $('qtit').textContent=v.j?'¿No es '+(sala.jug.find(j=>j.id===v.j)||{}).nom+'?':'¿Quién es?';
+  $('qlis').innerHTML=l.map(j=>`<button class="qj" data-q="${esc(j.id)}"><i style="background:${COL[j.qr]}">${esc(j.nom[0])}</i><span>${esc(j.nom)}<small>${j.fp?'Ya identificado':'Falta identificar'}</small></span></button>`).join('');
+  $('qfot').hidden=true;const e=eligiendo;sacaFoto(v).then(b=>{if(eligiendo!==e)return;URL.revokeObjectURL(urlQ);$('qfot').src=urlQ=URL.createObjectURL(b);$('qfot').hidden=false}).catch(()=>{});
+  $('bquien').hidden=true;$('quien').hidden=false}
+function cierraQuien(){eligiendo=null;sinNom.n=0;$('quien').hidden=true;$('qfot').removeAttribute('src');URL.revokeObjectURL(urlQ)}
+$('bquien').onclick=()=>abreQuien(sinNom.v);$('qcan').onclick=cierraQuien;
+$('qnad').onclick=()=>{ajenos=[...ajenos,eligiendo.h].slice(-8);if(eligiendo.no)toast('Anotado en tu celular: esa persona no juega.');cierraQuien()};
+$('qlis').onclick=e=>{const b=e.target.closest('[data-q]');if(!b||!eligiendo)return;const{h,no}=eligiendo,j=sala.jug.find(j=>j.id===b.dataset.q);cierraQuien();if(!j)return;
+  ajenos=ajenos.filter(a=>parecido(a,h)<PARECIDO);alAnf({t:'tag',a:j.id,h,no});vibra(40);S.acierto();
+  const p=sala.jug.find(x=>x.id!==j.id&&x.id!==no&&x.id!==yo&&x.fp&&mejorVista(h,x.fp)>CONFUNDE);if(p)toast(j.nom+' y '+p.nom+' tienen ropa muy parecida: el juego los puede confundir. Que uno se cambie una prenda.');else mensaje('Es '+j.nom)};
+/* también se puede tocar a la persona en la pantalla, tenga nombre o no */
+$('juego').addEventListener('click',e=>{if(!etiq()||eligiendo||!['reco','juego'].includes(sala.fase)||!(miJ()?.hp>0)||!vid.videoWidth||e.target.closest('button,input,#aba,#der,#ajmira,#quien,#recop,.tapa'))return;
+  const W=innerWidth,H=innerHeight,s=Math.max(W/vid.videoWidth,H/vid.videoHeight)*zoom,x=(e.clientX-W/2)/s+vid.videoWidth/2,y=(e.clientY-H/2)/s+vid.videoHeight/2;
+  const l=vistos.filter(v=>x>v.caja[0]&&x<v.caja[0]+v.caja[2]&&y>v.caja[1]&&y<v.caja[1]+v.caja[3]).sort((a,b)=>Math.abs(a.cx-x)-Math.abs(b.cx-x));if(l[0])abreQuien(l[0])});
+/* Reconocimiento: antes de la primera ronda, sin disparos, para identificarse con calma */
+function empiezaReco(){prepara3D();vistos=[];zoom=1;vid.style.transform='';$('ajmira').hidden=true;$('msj').textContent='';$('alerta').textContent='';$('manchas').textContent='';limpiaS();ir('juego');vid.play().catch(()=>{});bucle();completa()}
+function pintaReco(){const f=sala.jug.filter(j=>!j.fp),n=sala.jug.length,yoF=f.some(j=>j.id===yo),o=f.filter(j=>j.id!==yo).map(j=>j.nom);
+  $('rfal').textContent=n<2?'Falta que entre otro jugador.':!f.length?'Ya están todos identificados.':(o.length?'Faltan: '+o.join(', ')+'. ':'')+(yoF?'A vos te tiene que identificar otro.':'');
+  $('bron').style.display=$('brsal').style.display=anf?'':'none';$('bron').disabled=n<2;$('bron').textContent=f.length?'Empezar igual':'Empezar la ronda';$('resp').hidden=anf}
+$('bron').onclick=()=>{if(anf&&sala.fase==='reco')arrancaRonda()};$('brsal').onclick=()=>{if(anf){sala.fase='sala';difunde()}};
 
 /* ---------- Sangre: se acumula con cada tiro recibido y se limpia al empezar otra ronda ----------
    Se dibuja una sola vez por golpe, así no le cuesta nada al celular. El centro queda libre para apuntar */
@@ -912,14 +973,15 @@ function pintaHud(){const j=miJ();if(!j)return;$('mnom').textContent=j.nom;$('mh
 function dispara(){
   const j=miJ();if(!j||sala.fase!=='juego'||j.hp<=0||recarga||ahora()<prox)return;audio();
   const w=arma,a=ARMAS[w];if(!bal[w]){S.seco();recargar();return}
-  bal[w]--;prox=ahora()+a.cad;suena(TIRO[w]);vibra(25);destello();vuela(w,a.vuelo);{const v=apuntado();alAnf({t:'son',w,a:v&&v.j||'',g:sala.gps?miPos():null})}if(!bal[w])recargar();else pintaArmas();
+  bal[w]--;{const t=ahora();prox=(a.auto&&t-prox<a.cad?prox:t)+a.cad}     // en ráfaga no acumula el atraso del reloj
+  suena(TIRO[w]);vibra(25);destello();vuela(w,a.vuelo);{const v=apuntado();alAnf({t:'son',w,a:v&&v.j||'',g:sala.gps?miPos():null})}if(!bal[w])recargar();else pintaArmas();
   setTimeout(()=>{if(!sala||sala.fase!=='juego')return;let v=apuntado(w);
     try{if(!(v&&v.j)&&!(sala.modo==='qr'&&hilo)){detecta(0);v=apuntado(w);if(!(v&&v.j)&&zoom===1){detecta(1);v=apuntado(w)}}}catch(e){console.error(e)}
-    if(!v||!v.j){if(v)mensaje('No distingo quién es');return}
+    if(!v||!v.j){if(v&&!v.aj)mensaje(etiq()?'Primero elegí quién es':'No distingo quién es');return}
     if(practica){const b=sala.jug.find(x=>x.id===v.j),d=Math.round(v.dist>a.cerca?a.dano/3:a.dano);if(!b||b.hp<=0)return;b.hp=Math.max(0,b.hp-d);suena(GOLPE[w],.6);S.acierto();mensaje(b.hp?'¡Le diste! -'+d:'¡Eliminado!');if(!b.hp)setTimeout(()=>b.hp=100,2000)}
     else alAnf({t:'tiro',a:v.j,w,d:v.dist})},a.vuelo)}
 let gat=0;const suelta=()=>{clearInterval(gat);gat=0};
-$('fuego').addEventListener('pointerdown',e=>{e.preventDefault();suelta();dispara();gat=setInterval(()=>{if(!sala)return suelta();if(ARMAS[arma]?.auto)dispara()},30);try{$('fuego').setPointerCapture(e.pointerId)}catch{}});
+$('fuego').addEventListener('pointerdown',e=>{e.preventDefault();suelta();dispara();gat=setInterval(()=>{if(!sala)return suelta();if(ARMAS[arma]?.auto)dispara()},12);try{$('fuego').setPointerCapture(e.pointerId)}catch{}});
 ['pointerup','pointercancel','lostpointercapture'].forEach(n=>$('fuego').addEventListener(n,suelta));addEventListener('blur',suelta);
 $('fuego').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();dispara()}});
 const destello=()=>{$('mira').animate?.([{scale:1.45},{scale:1}],{duration:160})};
@@ -934,9 +996,9 @@ $('brev').onclick=()=>{sala.fase='sala';sala.jug=sala.jug.filter(j=>j.on);sala.j
 
 /* ---------- Práctica ---------- */
 $('bprac').onclick=async()=>{audio();ocupado(true);practica=true;anf=false;
-  sala={cod:'',modo:cfg.modo,esc:cfg.esc,gps:false,fase:'espera',anfId:yo,n:0,jug:[{id:yo,nom:limpia($('nom').value||'Vos'),qr:-1,hp:100}].concat([...Array(8).keys()].map(i=>({id:'p'+i,nom:cfg.modo==='qr'?'QR '+(i+1):'Persona',qr:i,hp:100})))};
+  sala={cod:'',modo:modoDe(cfg.modo).modo,esc:cfg.esc,gps:false,fase:'espera',anfId:yo,n:0,jug:[{id:yo,nom:limpia($('nom').value||'Vos'),qr:-1,hp:100}].concat([...Array(8).keys()].map(i=>({id:'p'+i,nom:cfg.modo==='qr'?'QR '+(i+1):'Persona',qr:i,hp:100})))};
   $('tcar').classList.add('on');$('ctxt').textContent='Abriendo la cámara…';ir('juego');
-  let ok=await abreCamara();if(ok&&cfg.modo==='ia')try{await preparaIA(p=>$('ctxt').textContent='Descargando la IA: '+p+' %. Solo tarda la primera vez.')}catch{ok=false;toast('No pude descargar la IA. Revisá internet.')}
+  let ok=await abreCamara();if(ok&&cfg.modo!=='qr')try{await preparaIA(p=>$('ctxt').textContent='Descargando la IA: '+p+' %. Solo tarda la primera vez.')}catch{ok=false;toast('No pude descargar la IA. Revisá internet.')}
   ocupado(false);$('tcar').classList.remove('on');if(!ok||!sala){if(sala)salir();return}
   despierta();sala.fase='juego';faseVista='juego';['fin','tmu','tcu'].forEach(i=>$(i).classList.remove('on'));empiezaRonda();pintaHud();mensaje(cfg.modo==='qr'?'Apuntá a uno de los QR':'Apuntá a una persona')};
 
@@ -988,7 +1050,7 @@ function completa(ya){if((cfg.comp!=='1'&&!ya)||document.fullscreenElement||navi
   $('binst').onclick=async()=>{const i=inst;if(!i)return;inst=null;i.prompt();try{await i.userChoice}catch{}pinta()};
   $$('[data-cfg=comp] button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.v==='1')completa(true);else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}));
   document.addEventListener('fullscreenchange',pinta);pinta()}
-if(window.__PRUEBA)window.__t={cfg,posB,esHumano,get pose(){return pose},get amb(){return amb},get hilo(){return !!hilo},TIRO,GOLPE,suena,nuevoAc(){ac=null;audio()},V3,metrosA,volGPS,miPos,ESC,ambiente,audio,get gps(){return gps},get sala(){return sala},get vistos(){return vistos},miraQR,miraIA,parecido,preparaIA,abreCamara,apuntado};
+if(window.__PRUEBA)window.__t={get ajenos(){return ajenos},cfg,posB,esHumano,get pose(){return pose},get amb(){return amb},get hilo(){return !!hilo},TIRO,GOLPE,suena,nuevoAc(){ac=null;audio()},V3,metrosA,volGPS,miPos,ESC,ambiente,audio,get gps(){return gps},get sala(){return sala},get vistos(){return vistos},miraQR,miraIA,parecido,preparaIA,abreCamara,apuntado};
 }
 
 </script>
