@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>En la Mira: pantalla</title>
+<style>body{margin:0;background:#070b16;color:#fff;font:24px/1.45 Arial,sans-serif;text-align:center;padding:8vh 6vw}h1{color:#19dcff;font-size:44px;margin:0 0 20px}a{display:inline-block;margin-top:26px;padding:16px 34px;background:#19dcff;color:#04101c;font-weight:bold;text-decoration:none}a:focus{outline:5px solid #fff}small{color:#a9b6c9;font-size:18px}</style></head>
+<body><h1>En la Mira</h1><p id="m">Abriendo la pantalla…</p><p id="b"></p><small id="d"></small>
+<script>
+/* escrito a propósito con lo más básico, para que ande también en teles viejas y diga qué le falta */
+(function(){var f=[],u=navigator.userAgent,c=/Chrom[a-z]*\/(\d+)/.exec(u),v=c?+c[1]:0,g=null,s=window.HTMLScriptElement;
+try{g=document.createElement('canvas').getContext('webgl2')}catch(e){}
+if(!g)f.push('gráficos 3D');if(!(s&&s.supports&&s.supports('importmap'))&&v<89)f.push('un navegador más nuevo');if(!window.WebSocket)f.push('conexión en vivo');
+if(!f.length){location.replace('./?pantalla');return}
+document.getElementById('m').innerHTML='El navegador de este aparato no alcanza para el juego. Le falta: <b>'+f.join(', ')+'</b>.<br>Conectá una PC, un TV Box o un Chromecast por HDMI y abrí esta misma dirección ahí.';
+document.getElementById('b').innerHTML='<a href="./?pantalla">Probar igual</a>';document.getElementById('d').appendChild(document.createTextNode(u));document.querySelector('a').focus()})();
+</script></body></html>
