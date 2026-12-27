@@ -5,8 +5,8 @@
 /* escrito a propósito con lo más básico, para que ande también en teles viejas y diga qué le falta */
 (function(){var f=[],u=navigator.userAgent,c=/Chrom[a-z]*\/(\d+)/.exec(u),v=c?+c[1]:0,g=null,s=window.HTMLScriptElement;
 try{g=document.createElement('canvas').getContext('webgl2')}catch(e){}
-if(!g)f.push('gráficos 3D');if(!(s&&s.supports&&s.supports('importmap'))&&v<89)f.push('un navegador más nuevo');if(!window.WebSocket)f.push('conexión en vivo');
+if(!g)f.push('gráficos 3D');if(v&&v<80||!('noModule' in s.prototype))f.push('un navegador más nuevo');if(!window.WebSocket)f.push('conexión en vivo');
 if(!f.length){location.replace('./?pantalla');return}
-document.getElementById('m').innerHTML='El navegador de este aparato no alcanza para el juego. Le falta: <b>'+f.join(', ')+'</b>.<br>Conectá una PC, un TV Box o un Chromecast por HDMI y abrí esta misma dirección ahí.';
+document.getElementById('m').innerHTML='El navegador de este aparato no alcanza para el juego. Le falta: <b>'+f.join(', ')+'</b>.<br>'+(/EnLaMiraTV/.test(u)?'Buscá «Android System WebView» en la tienda de aplicaciones de este aparato y actualizalo.':'Instalá Chrome o TV Bro desde la tienda de aplicaciones de este aparato y abrí esta misma dirección ahí.')+' Si no se puede, conectá una PC por HDMI.';
 document.getElementById('b').innerHTML='<a href="./?pantalla">Probar igual</a>';document.getElementById('d').appendChild(document.createTextNode(u));document.querySelector('a').focus()})();
 </script></body></html>
