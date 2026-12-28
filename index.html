@@ -1045,22 +1045,22 @@ function dibA(b,t){const L=lugar(b.az,b.m),dir=V.uni(V.mas(L.ea.map(q=>q*Math.co
 /* --- vida de las arañas --- */
 let bichos=[], jugos=[], gotas=[], muertas=0, falta=0, antA=0, tic=0;
 const rumbo=()=>Math.atan2(ori.f[1],ori.f[0]), dAng=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b)), nA=()=>Math.min(10,6+(muertas/6|0));
-function naceA(cerca){const R=Math.random,s=.15+R()*R()*.15,z=R();bichos.push({az:rumbo()+(cerca?(R()-.5)*.6:(R()<.5?-1:1)*(.55+R()*.6)),m:z<.27?LP*(.35+R()*.6):z<.75?LP+R()*(LM-LP):LM+R()*LP*.6,h:R()*6.28,gh:0,s,v:0,vq:.3,paso:R(),f:R()*9,hp:s<.21?20:45,t:0,susto:0})}
-function pasoA(b,d){const R=Math.random;b.t-=d;b.susto-=d;if(b.t<=0){const q=R()<.27&&b.susto<=0;b.vq=q?0:.22+R()*.5;b.t=q?.3+R()*.9:.5+R()*1.6;b.gh=(R()-.5)*(q?0:2.4)}
+function naceA(cerca){const R=Math.random,s=.19+R()*R()*.15,z=R();bichos.push({az:rumbo()+(cerca?(R()-.5)*.6:(R()<.5?-1:1)*(bichos.some(b=>b.sc)?.28+R()*.5:.24+R()*.1)),m:z<.27?LP*(.35+R()*.6):z<.75?LP+R()*(LM-LP):LM+R()*LP*.6,h:R()*6.28,gh:0,s,v:0,vq:.3,paso:R(),f:R()*9,hp:1,t:0,susto:0})}
+function pasoA(b,d){const R=Math.random;b.t-=d;b.susto-=d;if(b.t<=0){const q=R()<.42&&b.susto<=0;b.vq=q?0:.12+R()*.26;b.t=q?.7+R()*1.3:.5+R()*1.4;b.gh=(R()-.5)*(q?0:2.4)}
   const L=lugar(b.az,b.m),lej=dAng(b.az,rumbo());b.h+=b.gh*d;
-  if(Math.abs(lej)>.9&&b.susto<=0)b.h+=Math.sin((lej>0?Math.PI:0)-b.h)*d*2.5;                    // no se van muy lejos de donde estás mirando
+  if(Math.abs(lej)>.42&&b.susto<=0)b.h+=Math.sin((lej>0?Math.PI:0)-b.h)*d*2.5;                    // no se van muy lejos de donde estás mirando
   if(b.m<.12&&Math.sin(b.h)<.3)b.h+=Math.cos(b.h)>0?4*d:-4*d;if(b.m>LT-.12&&Math.sin(b.h)>-.3)b.h-=Math.cos(b.h)>0?4*d:-4*d;
-  const vq=b.susto>0?1.25:b.vq;b.v+=(vq-b.v)*Math.min(1,d*9);b.az+=b.v*Math.cos(b.h)/L.r*d;b.m=Math.max(0,Math.min(LT,b.m+b.v*Math.sin(b.h)*d));b.paso+=b.v*d/(b.s*.62)}
+  const vq=b.susto>0?.5:b.vq;b.v+=(vq-b.v)*Math.min(1,d*9);b.az+=b.v*Math.cos(b.h)/L.r*d;b.m=Math.max(0,Math.min(LT,b.m+b.v*Math.sin(b.h)*d));b.paso+=b.v*d/(b.s*.62)}
 const S_REV=()=>{const R=Math.random;ruido(700+R()*300,110,.16,1.5,0,'lowpass',3);ruido(1900,420,.09,.9,.01,'bandpass',2);tono(230,58,.13,'sine',.8);for(let i=0;i<5;i++)ruido(500+R()*900,160,.05+R()*.05,.55,.07+R()*.28,'bandpass',5);ruido(3600,1500,.035,.6,0,'highpass')};
-function revienta(b,w){const R=Math.random,L=lugar(b.az,b.m),t=ahora();bichos.splice(bichos.indexOf(b),1);muertas++;falta=Math.min(falta>0?falta:9,.4+R()*.7);pintaViv();const pan=b.sc?(b.sc[0]/innerWidth-.5)*1.4:0;suena(S_REV,Math.min(1,.55+b.s*1.6),pan);vibra(45);
+function revienta(b,w){const R=Math.random,L=lugar(b.az,b.m),t=ahora();bichos.splice(bichos.indexOf(b),1);muertas++;falta=Math.min(falta>0?falta:9,.25+R()*.4);pintaViv();const pan=b.sc?(b.sc[0]/innerWidth-.5)*1.4:0;suena(S_REV,Math.min(1,.55+b.s*1.6),pan);vibra(45);
   jugos.push({p:V.mas(L.p,L.n,.004),u:L.ea,v:V.cruz(L.n,L.ea),z:L.z,s:b.s*(2.5+R()*.8),g:R()*6.28,i:R()*4|0,t,ch:L.z===1?Array.from({length:3+R()*3|0},()=>[(R()-.5)*b.s*1.1,.12+R()*.42,.007+R()*.012]):[],go:t+300});if(jugos.length>14)jugos.shift();
   const suelta3=(o)=>gotas.push({p:V.mas(L.p,L.n,.05),v:V.mas(V.mas(L.ea.map(q=>q*(R()-.5)*3.2),L.em,(R()-.5)*3.2+(L.z===1?.7:0)),L.n,.5+R()*1.6),t:0,...o});
   for(let i=0;i<(liviano?16:28);i++)suelta3({r:.006+R()*.02,c:['#a3a63c','#7d8428','#c2bf72','#565a1c','#7a1c14'][R()*4|0]});
   for(let i=0;i<7;i++)suelta3({T:SPR.pz[1+R()*12|0],s:b.s,g:R()*6,w:(R()-.5)*22})}
 /* a qué araña apunta: la más cercana a la mira. La bazuca agarra a todas las de alrededor */
-function enMiraA(w){const a=ARMAS[w],x=innerWidth/2,y=innerHeight/2;return bichos.filter(b=>b.sc&&Math.hypot(b.sc[0]-x,b.sc[1]-y)<Math.max(13,b.rp*.5)*(w===2?1:a.tol)+(w===2?90:0)).sort((p,q)=>Math.hypot(p.sc[0]-x,p.sc[1]-y)-Math.hypot(q.sc[0]-x,q.sc[1]-y))}
+function enMiraA(w){const a=ARMAS[w],x=innerWidth/2,y=innerHeight/2;return bichos.filter(b=>b.sc&&Math.hypot(b.sc[0]-x,b.sc[1]-y)<Math.max(38,b.rp*.72+12)*(w===2?1:Math.max(1,a.tol))+(w===2?90:0)).sort((p,q)=>Math.hypot(p.sc[0]-x,p.sc[1]-y)-Math.hypot(q.sc[0]-x,q.sc[1]-y))}
 function tiroA(w){const l=enMiraA(w),n=w===2?9:w===1?3:1;if(l.length||w===2)suena(GOLPE[w],w===2?1:.35);for(const b of l.slice(0,n)){b.hp-=ARMAS[w].dano;b.susto=1.1;b.h+=2.4+Math.random()*1.5;if(b.hp<=0)revienta(b,w)}
-  const x=innerWidth/2,y=innerHeight/2;for(const b of bichos)if(b.sc&&b.susto<=0&&Math.hypot(b.sc[0]-x,b.sc[1]-y)<150){b.susto=.5+Math.random()*.6;b.h=Math.random()*6.28}}
+  const x=innerWidth/2,y=innerHeight/2;for(const b of bichos)if(b.sc&&b.susto<=0&&Math.hypot(b.sc[0]-x,b.sc[1]-y)<95){b.susto=.3+Math.random()*.4;b.h=Math.random()*6.28}}
 const pintaViv=()=>{$('viv').textContent='Arañas: '+muertas};
 function cuadroA(t){const W=innerWidth,H=innerHeight;dpA=liviano?1:Math.min(2,devicePixelRatio||1);if(capa.width!==W*dpA||capa.height!==H*dpA){capa.width=W*dpA;capa.height=H*dpA}
   cc.setTransform(1,0,0,1,0,0);cc.clearRect(0,0,capa.width,capa.height);esF=escV();const d=Math.min(.06,(t-antA)/1000);antA=t;
@@ -1074,7 +1074,7 @@ function cuadroA(t){const W=innerWidth,H=innerHeight;dpA=liviano?1:Math.min(2,de
     if(g.T){g.g+=g.v[0]||g.v[1]?g.w*d:0;const k=esF*g.s/a[2]*dpA;cc.setTransform(Math.cos(g.g)*k,Math.sin(g.g)*k,-Math.sin(g.g)*k,Math.cos(g.g)*k,a[0]*dpA,a[1]*dpA);pieza(g.T,[-.2,0])}
     else{const r=Math.max(1.2,esF*g.r/a[2]),v=Math.hypot(...g.v);cc.setTransform(dpA,0,0,dpA,a[0]*dpA,a[1]*dpA);const b=proy(V.mas(g.p,g.v,.02));cc.rotate(b?Math.atan2(b[1]-a[1],b[0]-a[0]):0);cc.fillStyle=g.c;cc.beginPath();cc.ellipse(0,0,r*(1+Math.min(1.6,v*.35)),r,0,0,6.2832);cc.fill();cc.fillStyle='#ffffffb0';cc.beginPath();cc.arc(-r*.3,-r*.35,r*.28,0,6.2832);cc.fill()}}
   cc.globalAlpha=1;cc.setTransform(dpA,0,0,dpA,0,0);
-  if(bichos.length<nA()&&(falta-=d)<=0){naceA(false);falta=.5+Math.random()*1.2}
+  if(bichos.length<nA()&&(falta-=d)<=0){naceA(false);falta=.4+Math.random()*.8}
   $('mira').classList.toggle('ok',!!enMiraA(arma).length);
   const ve=bichos.filter(b=>b.sc);if(ve.length)solo=t;else if(t-solo>1500&&bichos.length){let m=9;for(const b of bichos){const q=-dAng(b.az,rumbo());if(Math.abs(q)<Math.abs(m))m=q}const L=Math.abs(m)>.25?(m>0?1:-1):0;if(L){const x=L>0?W-34:34,y=H*.42;cc.fillStyle='#18dcff';cc.strokeStyle='#05060f';cc.lineWidth=4;cc.beginPath();cc.moveTo(x+L*16,y);cc.lineTo(x-L*12,y-22);cc.lineTo(x-L*12,y+22);cc.closePath();cc.stroke();cc.fill()}}
   // patitas que se oyen
@@ -1895,7 +1895,7 @@ $('zc').addEventListener('pointerdown',e=>{if(!esPant||!mouseZ||sala.fase!=='jue
 addEventListener('resize',()=>{if(esPant){pintaMarcas();Z&&Z.mide()}});
 {const q=new URLSearchParams(location.search),c=(q.get('pantalla')||'').toUpperCase();if(q.has('pantalla'))setTimeout(()=>abrePant(c),50)}
 
-if(window.__PRUEBA)window.__t={voz,sustos,vozZ,get vozB(){return vozB},get amb(){return amb},get dcZ(){return dcZ},get punt(){return punt},mandoZ,arranZ,set mouseZ(v){mouseZ=v},musica,get Z(){return Z},get Hz(){return Hz},puntoZ,zcfg,enAnf,get caras(){return caras},get fapi(){return !!fapi},get durC(){return durC},miraCaras,dC,get rastro(){return rastro},get ac(){return ac},get ori(){return ori},get bichos(){return bichos},get jugos(){return jugos},get gotas(){return gotas},get giro(){return giro},revienta,tiroA,rumbo,lugar,get ajenos(){return ajenos},cfg,posB,esHumano,get pose(){return pose},get amb(){return amb},get hilo(){return !!hilo},TIRO,GOLPE,suena,nuevoAc(){ac=null;audio()},V3,metrosA,volGPS,miPos,ESC,ambiente,audio,get gps(){return gps},get sala(){return sala},get vistos(){return vistos},miraQR,miraIA,parecido,preparaIA,abreCamara,apuntado};
+if(window.__PRUEBA)window.__t={voz,tiroA,enMiraA,get muertas(){return muertas},sustos,vozZ,get vozB(){return vozB},get amb(){return amb},get dcZ(){return dcZ},get punt(){return punt},mandoZ,arranZ,set mouseZ(v){mouseZ=v},musica,get Z(){return Z},get Hz(){return Hz},puntoZ,zcfg,enAnf,get caras(){return caras},get fapi(){return !!fapi},get durC(){return durC},miraCaras,dC,get rastro(){return rastro},get ac(){return ac},get ori(){return ori},get bichos(){return bichos},get jugos(){return jugos},get gotas(){return gotas},get giro(){return giro},revienta,tiroA,rumbo,lugar,get ajenos(){return ajenos},cfg,posB,esHumano,get pose(){return pose},get amb(){return amb},get hilo(){return !!hilo},TIRO,GOLPE,suena,nuevoAc(){ac=null;audio()},V3,metrosA,volGPS,miPos,ESC,ambiente,audio,get gps(){return gps},get sala(){return sala},get vistos(){return vistos},miraQR,miraIA,parecido,preparaIA,abreCamara,apuntado};
 }
 
 </script>
